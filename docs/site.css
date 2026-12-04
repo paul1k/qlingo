@@ -1,0 +1,37 @@
+/* Shared by every page of the site. Colors come from the app's palettes in Theme.cs. */
+:root {
+  --window: #F7F7FC; --surface: #FFFFFF; --border: #E4E4EE; --separator: #EEEEF5;
+  --text: #1E1B3A; --text-2: #4B4A5C; --muted: #5F5E70;
+  --accent: #6955ED; --link: #4A38C9; --accent-soft: #F0EEFD; --accent-soft-text: #4A38C9;
+  --tr-back: #F4F2FE; --kbd-back: #F7F7FC; --kbd-border: #D5D4E0; --btn-2: #FFFFFF;
+  --shadow: 0 18px 50px rgba(30, 27, 58, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --window: #1C1B22; --surface: #26252E; --border: #34333F; --separator: #34333F;
+    --text: #EDECF5; --text-2: #C9C8D6; --muted: #A3A2B5;
+    --link: #C4BBFA; --accent-soft: #332E52; --accent-soft-text: #C4BBFA;
+    --tr-back: #2F2B47; --kbd-back: #2E2D38; --kbd-border: #4A4958; --btn-2: #2E2D38;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--window); color: var(--text);
+  font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); }
+
+header.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; margin-right: auto; color: var(--text); text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.lang { display: flex; border: 1px solid var(--kbd-border); border-radius: 8px; overflow: hidden; }
+.lang button {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 5px 11px; border: 0; cursor: pointer;
+  background: var(--btn-2); color: var(--muted);
+}
+.lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+footer { padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer > span { margin-right: auto; }

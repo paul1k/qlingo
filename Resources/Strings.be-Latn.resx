@@ -1,0 +1,332 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tray_Tooltip" xml:space="preserve">
+    <value>qLingo — chutki pierakład</value>
+  </data>
+  <data name="Menu_TranslateClipboard" xml:space="preserve">
+    <value>Pierakłasci tekst z bufiera abmienu</value>
+  </data>
+  <data name="Menu_Autostart" xml:space="preserve">
+    <value>Zapuskać razam z Windows</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Nałady…</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Vyjsci</value>
+  </data>
+  <data name="Balloon_RunningTitle" xml:space="preserve">
+    <value>qLingo pracuje</value>
+  </data>
+  <data name="Balloon_RunningText" xml:space="preserve">
+    <value>Vydzielicie tekst i nacisnicie {0}.</value>
+  </data>
+  <data name="Balloon_ReplaceHint" xml:space="preserve">
+    <value>{0} — zamianić adrazu.</value>
+  </data>
+  <data name="Balloon_SettingsLoadFailed" xml:space="preserve">
+    <value>Nie atrymałasia pračytać nałady, užyty standartnyja. Kopija fajła: {0}</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Nie atrymałasia zarehistravać: {0}.
+Mahčyma, spałučennie zaniata inšaj prahramaj. Zmianicie jaho ŭ naładach.</value>
+  </data>
+  <data name="Hotkey_RegisterFailedChoose" xml:space="preserve">
+    <value>Nie atrymałasia zarehistravać: {0}.
+Mahčyma, spałučennie zaniata inšaj prahramaj. Abiarycie inšaje.</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>Niama vydzielenaha tekstu.</value>
+  </data>
+  <data name="ClipboardEmpty" xml:space="preserve">
+    <value>U bufiery abmienu niama tekstu.</value>
+  </data>
+  <data name="TranslateFailed_Title" xml:space="preserve">
+    <value>Nie atrymałasia pierakłasci</value>
+  </data>
+  <data name="TranslateFailed_Text" xml:space="preserve">
+    <value>Nie atrymałasia pierakłasci: {0}</value>
+  </data>
+  <data name="ServiceTimeout" xml:space="preserve">
+    <value>Servis pierakładu nie adkazvaje. Pasprabujcie pazniej.</value>
+  </data>
+  <data name="Popup_Translating" xml:space="preserve">
+    <value>Pierakładaju…</value>
+  </data>
+  <data name="Popup_Error" xml:space="preserve">
+    <value>Pamyłka</value>
+  </data>
+  <data name="Popup_Copy" xml:space="preserve">
+    <value>Kapijavać</value>
+  </data>
+  <data name="Popup_CopyTip" xml:space="preserve">
+    <value>Enter — skapijavać pierakład</value>
+  </data>
+  <data name="Popup_Replace" xml:space="preserve">
+    <value>Zamianić tekst</value>
+  </data>
+  <data name="Popup_ReplaceTip" xml:space="preserve">
+    <value>Ctrl+Enter — ustavić pierakład zamiest vydzielenaha tekstu</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>qLingo — nałady</value>
+  </data>
+  <data name="Settings_ShowHotkey" xml:space="preserve">
+    <value>Pakazać pierakład</value>
+  </data>
+  <data name="Settings_ReplaceHotkey" xml:space="preserve">
+    <value>Zamianić tekst pierakładam</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Pstryknicie pa poli i nacisnicie novaje spałučennie.</value>
+  </data>
+  <data name="Settings_NoFallback" xml:space="preserve">
+    <value>Ničoha nie rabić</value>
+  </data>
+  <data name="Menu_AppLanguage" xml:space="preserve">
+    <value>Mova dadatka</value>
+  </data>
+  <data name="Menu_SystemLanguage" xml:space="preserve">
+    <value>Sistemnaja</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Zachavać</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Skasavać</value>
+  </data>
+  <data name="Settings_Defaults" xml:space="preserve">
+    <value>Pa zmaŭčanni</value>
+  </data>
+  <data name="Settings_MainHotkeyRequired" xml:space="preserve">
+    <value>Zadajcie spałučennie dla pakazu pierakładu.</value>
+  </data>
+  <data name="Settings_HotkeysEqual" xml:space="preserve">
+    <value>Spałučenni kłaviš nie mohuć supadać.</value>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>(nie zadadziena)</value>
+  </data>
+  <data name="Hotkey_NeedModifier" xml:space="preserve">
+    <value>Patrebien Ctrl, Alt, Shift albo Win (akramia Pause i F1–F24)</value>
+  </data>
+  <data name="Paste_TargetClosed" xml:space="preserve">
+    <value>Akno, u jakoje treba ŭstavić pierakład, užo zakryta.</value>
+  </data>
+  <data name="Paste_ClipboardWriteFailed" xml:space="preserve">
+    <value>Nie atrymałasia zapisać pierakład u bufier abmienu — tekst nie zamienieny.</value>
+  </data>
+  <data name="Paste_RefocusFailed" xml:space="preserve">
+    <value>Nie atrymałasia viarnucca ŭ akno z tekstam. Pierakład u bufiery abmienu — ustaŭcie jaho praz Ctrl+V.</value>
+  </data>
+  <data name="Translator_EmptyResponse" xml:space="preserve">
+    <value>pusty adkaz</value>
+  </data>
+  <data name="Translator_TextTooLong" xml:space="preserve">
+    <value>tekst zadoŭhi</value>
+  </data>
+  <data name="Translator_AllFailed" xml:space="preserve">
+    <value>Usie servisy pierakładu niedastupnyja.</value>
+  </data>
+  <data name="Lang_be" xml:space="preserve">
+    <value>Biełaruskaja</value>
+  </data>
+  <data name="Lang_be_Latn" xml:space="preserve">
+    <value>Biełaruskaja łacinka (Белару́ская лаці́нка)</value>
+  </data>
+  <data name="Lang_en" xml:space="preserve">
+    <value>Anhlijskaja</value>
+  </data>
+  <data name="Lang_ru" xml:space="preserve">
+    <value>Ruskaja</value>
+  </data>
+  <data name="Lang_uk" xml:space="preserve">
+    <value>Ukrainskaja</value>
+  </data>
+  <data name="Lang_pl" xml:space="preserve">
+    <value>Polskaja</value>
+  </data>
+  <data name="Lang_lt" xml:space="preserve">
+    <value>Litoŭskaja</value>
+  </data>
+  <data name="Lang_lv" xml:space="preserve">
+    <value>Łatyšskaja</value>
+  </data>
+  <data name="Lang_de" xml:space="preserve">
+    <value>Niamieckaja</value>
+  </data>
+  <data name="Lang_fr" xml:space="preserve">
+    <value>Francuzskaja</value>
+  </data>
+  <data name="Lang_es" xml:space="preserve">
+    <value>Ispanskaja</value>
+  </data>
+  <data name="Lang_it" xml:space="preserve">
+    <value>Italjanskaja</value>
+  </data>
+  <data name="Lang_cs" xml:space="preserve">
+    <value>Češskaja</value>
+  </data>
+  <data name="Lang_zh_CN" xml:space="preserve">
+    <value>Kitajskaja</value>
+  </data>
+  <data name="Lang_ja" xml:space="preserve">
+    <value>Japonskaja</value>
+  </data>
+  <data name="Menu_StatusOn" xml:space="preserve">
+    <value>Uklučany · {0} ⇄ {1}</value>
+  </data>
+  <data name="Menu_StatusPaused" xml:space="preserve">
+    <value>Prypynieny</value>
+  </data>
+  <data name="Menu_Swap" xml:space="preserve">
+    <value>Pamianiać movy miescami</value>
+  </data>
+  <data name="Menu_Pause" xml:space="preserve">
+    <value>Prypynić</value>
+  </data>
+  <data name="Menu_Resume" xml:space="preserve">
+    <value>Uznavić</value>
+  </data>
+  <data name="Menu_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>Pra prahramu</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistemnaja</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Svietłaja</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Ciomnaja</value>
+  </data>
+  <data name="Tray_TooltipPaused" xml:space="preserve">
+    <value>qLingo — prypynieny</value>
+  </data>
+  <data name="Popup_Original" xml:space="preserve">
+    <value>Aryhinał</value>
+  </data>
+  <data name="Popup_Translation" xml:space="preserve">
+    <value>Pierakład</value>
+  </data>
+  <data name="Popup_EscHint" xml:space="preserve">
+    <value>Esc — zakryć</value>
+  </data>
+  <data name="Popup_Pin" xml:space="preserve">
+    <value>Zamacavać akienca</value>
+  </data>
+  <data name="Popup_Unpin" xml:space="preserve">
+    <value>Admacavać akienca</value>
+  </data>
+  <data name="Popup_Close" xml:space="preserve">
+    <value>Zakryć</value>
+  </data>
+  <data name="Settings_SectionHotkeys" xml:space="preserve">
+    <value>Haračyja kłavišy</value>
+  </data>
+  <data name="Settings_SectionTranslation" xml:space="preserve">
+    <value>Pierakład</value>
+  </data>
+  <data name="Settings_HotkeyConflict" xml:space="preserve">
+    <value>Heta spałučennie ŭžo vykarystoŭvaje inšaja prahrama. Vybierycie inšaje.</value>
+  </data>
+  <data name="Settings_ClearHotkey" xml:space="preserve">
+    <value>Ačyscić spałučennie</value>
+  </data>
+  <data name="Settings_MainLanguage" xml:space="preserve">
+    <value>Asnoŭnaja mova</value>
+  </data>
+  <data name="Settings_WhenAlreadyMain" xml:space="preserve">
+    <value>Kali tekst užo na joj</value>
+  </data>
+  <data name="Settings_TranslateToSecond" xml:space="preserve">
+    <value>Pierakładać na druhuju movu</value>
+  </data>
+  <data name="Settings_SecondLanguage" xml:space="preserve">
+    <value>Druhaja mova</value>
+  </data>
+  <data name="Settings_TranslationHint" xml:space="preserve">
+    <value>Z asnoŭnaj movy — na druhuju, z astatnich moŭ — na asnoŭnuju.</value>
+  </data>
+  <data name="Settings_TranslationHintNoSecond" xml:space="preserve">
+    <value>Tekst na asnoŭnaj movie nie pierakładajecca, z astatnich moŭ — na asnoŭnuju.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Pra prahramu</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Viersija {0}</value>
+  </data>
+  <data name="About_VersionBuild" xml:space="preserve">
+    <value>Viersija {0} (zborka {1})</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Pierakład vyłučanaha abo tolki što nabranaha tekstu i vypraŭlennie raskładki pa haračaj kłavišy — biez braŭziera i kapijavannia ŭručnuju.</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Zakryć</value>
+  </data>
+  <data name="Autostart_Failed" xml:space="preserve">
+    <value>Nie atrymałasia zmianić «Zapuskać razam z Windows»: {0}</value>
+  </data>
+  <data name="About_LinkFailed" xml:space="preserve">
+    <value>Nie atrymałasia adkryć braŭzier. Adras: {0}</value>
+  </data>
+  <data name="Replace_FocusChanged" xml:space="preserve">
+    <value>Vy pierajšli ŭ inšaje akno, tamu tekst nie zamienieny. Pierakład u bufiery abmienu.</value>
+  </data>
+  <data name="Settings_LayoutTextHotkeySub" xml:space="preserve">
+    <value>Vyłučany tekst u inšaj raskładcy</value>
+  </data>
+  <data name="NoTypedText" xml:space="preserve">
+    <value>Niama tolki što nabranaha tekstu dla pierakładu.</value>
+  </data>
+  <data name="Typed_SameLanguage" xml:space="preserve">
+    <value>Nabrany tekst užo na asnoŭnaj movie, tamu jon nie zmienieny. Druhuju movu možna zadać u naładach.</value>
+  </data>
+  <data name="Typed_Changed" xml:space="preserve">
+    <value>Tekst zmianiŭsia, pakul išoŭ pierakład, tamu jon nie zamienieny. Pierakład u bufiery abmienu.</value>
+  </data>
+  <data name="Settings_LayoutWordHotkeySub" xml:space="preserve">
+    <value>Apošniaje nabranaje słova</value>
+  </data>
+  <data name="Settings_LayoutWordHotkey" xml:space="preserve">
+    <value>Zmianić raskładku słova</value>
+  </data>
+  <data name="Settings_LayoutTextHotkey" xml:space="preserve">
+    <value>Zmianić raskładku tekstu</value>
+  </data>
+  <data name="Settings_ShowHotkeySub" xml:space="preserve">
+    <value>Vyłučany tekst u akiency pierakładu</value>
+  </data>
+  <data name="Settings_TypedHotkeySub" xml:space="preserve">
+    <value>Uvieś tolki što nabrany tekst</value>
+  </data>
+  <data name="Settings_ReplaceHotkeySub" xml:space="preserve">
+    <value>Vyłučany tekst adrazu zamianiajecca</value>
+  </data>
+  <data name="Settings_TypedHotkey" xml:space="preserve">
+    <value>Pierakłasci nabrany tekst</value>
+  </data>
+  <data name="Settings_LayoutLineHotkey" xml:space="preserve">
+    <value>Zmianić raskładku nabranaha</value>
+  </data>
+  <data name="Settings_LayoutLineHotkeySub" xml:space="preserve">
+    <value>Uvieś tolki što nabrany tekst</value>
+  </data>
+</root>

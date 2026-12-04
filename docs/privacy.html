@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="Privacy policy — qLingo" data-title-be="Палітыка прыватнасці — qLingo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — qLingo</title>
+<meta name="description" content="What qLingo does with your text: what is sent to the translation services and what stays on your computer.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="legal.css">
+<script>
+// Pick the language before the text is painted; lang.js wires up the buttons.
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem('qlingo.lang'); } catch (e) {}
+  if (lang !== 'en' && lang !== 'be') lang = (navigator.language || '').toLowerCase().indexOf('be') === 0 ? 'be' : 'en';
+  document.documentElement.lang = lang;
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">qLingo</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="be" aria-pressed="false">BE</button>
+    </div>
+  </header>
+
+  <main>
+  <div class="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 4 December 2026</p>
+
+    <p class="summary">qLingo has no accounts, no analytics and no servers of its own. The author receives nothing from the app. The only data the app itself sends from your computer is the text you ask it to translate, which goes straight to the translation services.</p>
+
+    <h2>Text you translate</h2>
+    <p>When you press a translation hotkey or translate the clipboard, the text is sent from your computer directly to a translation service:</p>
+    <ul>
+      <li>Google Translate — tried first;</li>
+      <li>MyMemory (Translated) — used if Google doesn't answer.</li>
+    </ul>
+    <p>Like any website you open, these services also see your IP address and ordinary request data. What they do with the text is described in their own policies, for example the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the terms published on the <a href="https://mymemory.translated.net/">MyMemory website</a>. The author of qLingo has no access to this data and no control over it.</p>
+    <p>For this reason, don't translate passwords or text you are not allowed to share with third parties.</p>
+    <p>The app makes no other network requests: no update checks, no telemetry, no crash reports.</p>
+
+    <h2>Text you type</h2>
+    <p>To fix the keyboard layout or translate what you have just typed, the app keeps your recent keystrokes in memory. This text:</p>
+    <ul>
+      <li>is never written to disk;</li>
+      <li>is forgotten as soon as the caret may have moved — a mouse click, an arrow key, Enter, a shortcut, another window;</li>
+      <li>is not collected at all while the app is paused;</li>
+      <li>is sent anywhere only when you press the hotkey that translates it.</li>
+    </ul>
+    <p>Changing the keyboard layout of a word, a sentence or a selection is done entirely on your computer.</p>
+
+    <h2>Clipboard</h2>
+    <p>To read the selected text and to paste a translation, the app briefly uses the clipboard and then restores what was there. The clipboard contents are sent to a translation service only when you ask to translate them.</p>
+    <p>One thing the app can't control: the selected text is copied by the program you are working in. If Windows clipboard history or clipboard sync across devices is turned on, Windows may keep that text in the history or send it to your other devices through Microsoft. The text the app itself puts on the clipboard to paste a translation is marked to stay out of both.</p>
+
+    <h2>What is stored on your computer</h2>
+    <ul>
+      <li>Settings — hotkeys, languages, theme, app language — in <code>%APPDATA%\qLingo\settings.json</code>. If that file turns out to be damaged, a copy of it is kept next to it as <code>settings.json.bak</code>.</li>
+      <li>If you turn on "Start with Windows", an entry in the current user's Windows startup list.</li>
+    </ul>
+    <p>The app keeps no history of translations. To remove its data, turn off "Start with Windows" and delete the <code>%APPDATA%\qLingo</code> folder.</p>
+
+    <h2>This website</h2>
+    <p>The site is static and hosted on GitHub Pages. It uses no cookies, analytics or third-party scripts. Your language choice is saved in your browser's local storage. As the host, GitHub may log technical data such as your IP address; see the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+    <h2>Changes and contact</h2>
+    <p>If the app starts handling data differently, this page is updated together with the release that changes it. Questions can be asked in the <a href="https://github.com/paul1k/qlingo/issues">project's issues on GitHub</a>.</p>
+  </div>
+
+  <div class="be" lang="be">
+    <h1>Палітыка прыватнасці</h1>
+    <p class="updated">Апошняе абнаўленне: 4 снежня 2026 г.</p>
+
+    <p class="summary">У qLingo няма ўліковых запісаў, аналітыкі і ўласных сервераў. Аўтар не атрымлівае ад праграмы ніякіх звестак. З вашага камп’ютара праграма сама адпраўляе толькі тэкст, які вы просіце перакласці, — ён ідзе наўпрост у сэрвісы перакладу.</p>
+
+    <h2>Тэкст, які вы перакладаеце</h2>
+    <p>Калі вы націскаеце гарачую клавішу перакладу або перакладаеце буфер абмену, тэкст адпраўляецца з вашага камп’ютара наўпрост у сэрвіс перакладу:</p>
+    <ul>
+      <li>Google Translate — спрабуецца першым;</li>
+      <li>MyMemory (Translated) — калі Google не адказвае.</li>
+    </ul>
+    <p>Як і любы сайт, які вы адкрываеце, гэтыя сэрвісы бачаць таксама ваш IP-адрас і звычайныя звесткі запыту. Што яны робяць з тэкстам, апісана ў іх уласных палітыках, напрыклад у <a href="https://policies.google.com/privacy">Палітыцы прыватнасці Google</a> і ва ўмовах на <a href="https://mymemory.translated.net/">сайце MyMemory</a>. Аўтар qLingo не мае доступу да гэтых звестак і не кіруе імі.</p>
+    <p>Таму не перакладайце паролі і тэкст, якім вы не маеце права дзяліцца з трэцімі асобамі.</p>
+    <p>Іншых сеткавых запытаў праграма не робіць: ні праверкі абнаўленняў, ні тэлеметрыі, ні справаздач пра збоі.</p>
+
+    <h2>Тэкст, які вы набіраеце</h2>
+    <p>Каб выправіць раскладку або перакласці толькі што набранае, праграма трымае ў памяці вашы апошнія націсканні клавіш. Гэты тэкст:</p>
+    <ul>
+      <li>ніколі не запісваецца на дыск;</li>
+      <li>забываецца, як толькі курсор мог перамясціцца, — пстрычка мышшу, стрэлка, Enter, спалучэнне клавіш, іншае акно;</li>
+      <li>зусім не збіраецца, пакуль праграма прыпыненая;</li>
+      <li>адпраўляецца куды-небудзь толькі тады, калі вы націскаеце гарачую клавішу, якая яго перакладае.</li>
+    </ul>
+    <p>Змена раскладкі слова, сказа або вылучанага тэксту цалкам адбываецца на вашым камп’ютары.</p>
+
+    <h2>Буфер абмену</h2>
+    <p>Каб прачытаць вылучаны тэкст і ўставіць пераклад, праграма ненадоўга карыстаецца буферам абмену, а потым вяртае тое, што там было. Змесціва буфера адпраўляецца ў сэрвіс перакладу толькі тады, калі вы просіце яго перакласці.</p>
+    <p>Адно праграма кантраляваць не можа: вылучаны тэкст капіюе тая праграма, у якой вы працуеце. Калі ў Windows уключаная гісторыя буфера абмену або яго сінхранізацыя паміж прыладамі, Windows можа захаваць гэты тэкст у гісторыі або перадаць яго на вашы іншыя прылады праз Microsoft. Тэкст, які праграма сама кладзе ў буфер, каб уставіць пераклад, пазначаецца так, каб не трапляць ні ў гісторыю, ні ў сінхранізацыю.</p>
+
+    <h2>Што захоўваецца на вашым камп’ютары</h2>
+    <ul>
+      <li>Налады — гарачыя клавішы, мовы, тэма, мова праграмы — у файле <code>%APPDATA%\qLingo\settings.json</code>. Калі гэты файл аказваецца пашкоджаным, побач захоўваецца яго копія <code>settings.json.bak</code>.</li>
+      <li>Калі ўключаны запуск разам з Windows — запіс у спісе аўтазапуску бягучага карыстальніка.</li>
+    </ul>
+    <p>Гісторыі перакладаў праграма не вядзе. Каб выдаліць яе звесткі, выключыце запуск разам з Windows і выдаліце тэчку <code>%APPDATA%\qLingo</code>.</p>
+
+    <h2>Гэты сайт</h2>
+    <p>Сайт статычны і размешчаны на GitHub Pages. На ім няма файлаў cookie, аналітыкі і старонніх скрыптоў. Выбар мовы захоўваецца ў лакальным сховішчы вашага браўзера. GitHub як хостынг можа запісваць тэхнічныя звесткі, напрыклад ваш IP-адрас; гл. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Заяву GitHub пра прыватнасць</a>.</p>
+
+    <h2>Змены і сувязь</h2>
+    <p>Калі праграма пачне абыходзіцца са звесткамі інакш, гэтая старонка абновіцца разам з выпускам, які гэта мяняе. Пытанні можна задаць у <a href="https://github.com/paul1k/qlingo/issues">issues праекта на GitHub</a>.</p>
+  </div>
+  </main>
+
+  <footer>
+    <span>qLingo</span>
+    <a href="./"><span class="en">Home</span><span class="be">Галоўная</span></a>
+    <a href="terms.html"><span class="en">Terms of service</span><span class="be">Умовы выкарыстання</span></a>
+    <a href="https://github.com/paul1k/qlingo"><span class="en">Source code</span><span class="be">Зыходны код</span></a>
+  </footer>
+</div>
+<script src="lang.js"></script>
+</body>
+</html>

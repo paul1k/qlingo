@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qLingo — translate selected text anywhere in Windows</title>
+<meta name="description" content="A small Windows tray app that translates selected or freshly typed text in any program and fixes text typed in the wrong keyboard layout.">
+<meta property="og:title" content="qLingo">
+<meta property="og:description" content="Translate selected or freshly typed text in any Windows program with one hotkey.">
+<meta property="og:image" content="https://paul1k.github.io/qlingo/icon.png">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="site.css">
+<style>
+  html { scroll-behavior: smooth; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .gh { font-size: 14px; text-decoration: none; font-weight: 600; }
+  .gh:hover { text-decoration: underline; }
+
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  @media (prefers-color-scheme: dark) { h1 em { color: #8B7BF2; } }
+  .lead { font-size: 19px; color: var(--text-2); margin: 0 0 28px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px;
+    font-weight: 600; text-decoration: none; border: 1px solid transparent;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.secondary { background: var(--btn-2); color: var(--text); border-color: var(--kbd-border); }
+  .btn.secondary:hover { border-color: var(--accent); }
+  .req { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+  kbd {
+    display: inline-block; font: 600 12.5px/1 "Segoe UI", system-ui, sans-serif; padding: 5px 7px;
+    background: var(--kbd-back); border: 1px solid var(--kbd-border); border-bottom-width: 2px;
+    border-radius: 6px; color: var(--text); white-space: nowrap;
+  }
+
+  /* A drawing of the translation popup. */
+  .demo { position: relative; }
+  .doc {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 24px 220px; color: var(--text-2); font-size: 15px;
+  }
+  .doc mark { background: var(--accent); color: #fff; padding: 2px 3px; border-radius: 3px; }
+  .popup {
+    position: absolute; left: 12%; right: -8px; bottom: -24px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .popup-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); border-bottom: 1px solid var(--separator);
+  }
+  .popup-head .pill { background: var(--accent-soft); color: var(--accent-soft-text); padding: 2px 8px; border-radius: 6px; }
+  .popup-orig { padding: 12px 14px 10px; font-size: 14px; color: var(--text-2); }
+  .popup-tr { margin: 0 10px; padding: 12px 14px; background: var(--tr-back); border-radius: 8px; font-size: 16px; color: var(--text); }
+  .popup-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 10px; }
+  .popup-foot span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 7px; }
+  .popup-foot .p { background: var(--accent); color: #fff; }
+  .popup-foot .s { background: var(--btn-2); border: 1px solid var(--kbd-border); color: var(--text); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; letter-spacing: -.01em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  .keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .key {
+    display: flex; gap: 16px; align-items: flex-start; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .key .combo { flex: 0 0 172px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; }
+  .key p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .key b { color: var(--text); display: block; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--text-2); font-size: 15px; }
+  code { font: 14px Consolas, "Cascadia Mono", monospace; background: var(--accent-soft); color: var(--accent-soft-text); padding: 1px 5px; border-radius: 4px; }
+
+  .privacy { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; }
+  .privacy ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+  .privacy li + li { margin-top: 6px; }
+
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 88px; }
+    .keys { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    .popup { left: 6%; right: 0; }
+  }
+  @media (max-width: 480px) {
+    .key { flex-direction: column; gap: 8px; }
+    .key .combo { flex-basis: auto; }
+    .gh { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><img src="icon.png" alt="" width="30" height="30">qLingo</div>
+    <a class="gh" href="https://github.com/paul1k/qlingo">GitHub</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="be" aria-pressed="false">BE</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1 data-i18n="h1">Translate text <em>right where you type</em></h1>
+        <p class="lead" data-i18n="lead">A small Windows tray app: select or type text in any program, press a hotkey — and get the translation. It also fixes text typed in the wrong keyboard layout.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/paul1k/qlingo/releases/latest/download/qLingo.exe" data-i18n="download">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/paul1k/qlingo/releases" data-i18n="releases">All releases</a>
+        </div>
+        <p class="req" data-i18n="req">Free. Windows 10/11 x64; requires the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Desktop Runtime</a>.</p>
+        <p class="req" data-i18n="signing">Free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Signing is being set up: current releases are not signed yet. <a href="https://github.com/paul1k/qlingo#code-signing-policy">Code signing policy</a>.</p>
+      </div>
+
+      <div class="demo" aria-hidden="true">
+        <div class="doc">
+          The meeting has been moved to Friday. <mark>Could you send me the report by then?</mark>
+        </div>
+        <div class="popup">
+          <div class="popup-head"><span class="pill">EN</span>→<span class="pill">BE</span></div>
+          <div class="popup-orig">Could you send me the report by then?</div>
+          <div class="popup-tr">Ці маглі б вы даслаць мне справаздачу да таго часу?</div>
+          <div class="popup-foot"><span class="s" data-i18n="replace">Replace text</span><span class="p" data-i18n="copy">Copy</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="hotkeys">
+      <h2 data-i18n="keysTitle">One key for everything</h2>
+      <p class="sub" data-i18n="keysSub">The default hotkeys are built around Pause. All of them can be changed in the settings.</p>
+      <div class="keys">
+        <div class="key"><div class="combo"><kbd>Ctrl</kbd>+<kbd>Pause</kbd></div><p data-i18n="k1"><b>Translation popup</b>Select text — the translation appears next to the cursor.</p></div>
+        <div class="key"><div class="combo"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pause</kbd></div><p data-i18n="k2"><b>Replace the selection</b>The selected text is replaced with its translation right away.</p></div>
+        <div class="key"><div class="combo"><kbd>Alt</kbd>+<kbd>Pause</kbd></div><p data-i18n="k3"><b>Translate what you typed</b>The text you have just typed is replaced with its translation.</p></div>
+        <div class="key"><div class="combo"><kbd>Pause</kbd></div><p data-i18n="k4"><b>Fix the last word</b>The last word is retyped in the next keyboard layout: <code>lpzreq</code> → <code>дзякуй</code>.</p></div>
+        <div class="key"><div class="combo"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Pause</kbd></div><p data-i18n="k5"><b>Fix the whole sentence</b>Everything you have just typed is retyped in the next layout.</p></div>
+        <div class="key"><div class="combo"><kbd>Shift</kbd>+<kbd>Pause</kbd></div><p data-i18n="k6"><b>Fix the selection</b>The selected text is converted to the next keyboard layout.</p></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-i18n="featTitle">Small but well thought out</h2>
+      <p class="sub" data-i18n="featSub">Lives in the tray and stays out of the way.</p>
+      <div class="cards">
+        <div class="card"><h3 data-i18n="f1t">Two languages, both ways</h3><p data-i18n="f1">Text in other languages is translated to your main language; text already in the main one can go to the second language.</p></div>
+        <div class="card"><h3 data-i18n="f2t">Biełaruskaja łacinka</h3><p data-i18n="f2">Belarusian Łacinka is available as a target language and as an app language.</p></div>
+        <div class="card"><h3 data-i18n="f3t">Light and dark</h3><p data-i18n="f3">Follows the Windows theme or the one you pick. The interface is in Belarusian and English.</p></div>
+        <div class="card"><h3 data-i18n="f4t">Clipboard stays yours</h3><p data-i18n="f4">The clipboard contents are restored after translating. A click on the tray icon translates what is on the clipboard.</p></div>
+        <div class="card"><h3 data-i18n="f5t">No accounts, no keys</h3><p data-i18n="f5">Works out of the box with free translation services — nothing to sign up for.</p></div>
+        <div class="card"><h3 data-i18n="f6t">One small file</h3><p data-i18n="f6">A single exe with no installer. Pause it from the tray when the hotkeys are in the way.</p></div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2 data-i18n="privTitle">Privacy</h2>
+      <p class="sub" data-i18n="privSub">What happens to your text.</p>
+      <div class="privacy">
+        <ul>
+          <li data-i18n="p1">The text you translate is sent to the translation services: Google Translate and, as a fallback, MyMemory.</li>
+          <li data-i18n="p2">Typed text is kept only in memory, to fix its layout or translate it, and is forgotten as soon as the caret moves.</li>
+          <li data-i18n="p3">Nothing is remembered while the app is paused. Settings are stored locally on your computer.</li>
+          <li data-i18n="p4">The source code is open — <a href="https://github.com/paul1k/qlingo">see for yourself</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>qLingo</span>
+    <a href="https://github.com/paul1k/qlingo" data-i18n="source">Source code</a>
+    <a href="https://github.com/paul1k/qlingo/releases" data-i18n="releases">All releases</a>
+    <a href="privacy.html" data-i18n="privacyLink">Privacy policy</a>
+    <a href="terms.html" data-i18n="termsLink">Terms of service</a>
+    <a href="https://github.com/paul1k/qlingo#code-signing-policy" data-i18n="signingLink">Code signing policy</a>
+    <a href="https://github.com/paul1k/qlingo/issues" data-i18n="issues">Report a problem</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var be = {
+    title: 'qLingo — пераклад вылучанага тэксту ў любой праграме Windows',
+    h1: 'Перакладайце тэкст <em>там, дзе пішаце</em>',
+    lead: 'Невялікая праграма ў трэі Windows: вылучыце або набярыце тэкст у любой праграме, націсніце гарачую клавішу — і атрымайце пераклад. А яшчэ яна выпраўляе тэкст, набраны не ў той раскладцы.',
+    download: 'Спампаваць для Windows',
+    releases: 'Усе выпускі',
+    req: 'Бясплатна. Windows 10/11 x64, патрэбны <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Desktop Runtime</a>.',
+    signing: 'Бясплатны подпіс кода ад <a href="https://about.signpath.io">SignPath.io</a>, сертыфікат ад <a href="https://signpath.org">SignPath Foundation</a>. Подпіс яшчэ наладжваецца: цяперашнія рэлізы пакуль не падпісаны. <a href="https://github.com/paul1k/qlingo#code-signing-policy">Палітыка подпісу кода</a>.',
+    replace: 'Замяніць тэкст',
+    copy: 'Капіяваць',
+    keysTitle: 'Адна клавіша на ўсё',
+    keysSub: 'Прадвызначаныя спалучэнні пабудаваныя вакол Pause. Усе іх можна змяніць у наладах.',
+    k1: '<b>Акенца з перакладам</b>Вылучыце тэкст — пераклад з’явіцца побач з курсорам.',
+    k2: '<b>Замена вылучанага</b>Вылучаны тэкст адразу замяняецца перакладам.',
+    k3: '<b>Пераклад набранага</b>Толькі што набраны тэкст замяняецца перакладам.',
+    k4: '<b>Выпраўленне апошняга слова</b>Апошняе слова набіраецца нанова ў наступнай раскладцы: <code>lpzreq</code> → <code>дзякуй</code>.',
+    k5: '<b>Выпраўленне ўсяго сказа</b>Усё толькі што набранае набіраецца нанова ў наступнай раскладцы.',
+    k6: '<b>Выпраўленне вылучанага</b>Вылучаны тэкст пераводзіцца ў наступную раскладку.',
+    featTitle: 'Малая, але прадуманая',
+    featSub: 'Жыве ў трэі і не замінае.',
+    f1t: 'Дзве мовы, у абодва бакі',
+    f1: 'Іншыя мовы перакладаюцца на асноўную; тэкст, які ўжо на асноўнай, можа перакладацца на другую мову.',
+    f2t: 'Biełaruskaja łacinka',
+    f2: 'Беларуская лацінка даступная і як мова перакладу, і як мова інтэрфейсу.',
+    f3t: 'Светлая і цёмная',
+    f3: 'Тэма — як у Windows або на ваш выбар. Інтэрфейс — па-беларуску і па-англійску.',
+    f4t: 'Буфер абмену застаецца вашым',
+    f4: 'Пасля перакладу змесціва буфера абмену вяртаецца. Пстрычка па значку ў трэі перакладае тэкст з буфера.',
+    f5t: 'Без уліковых запісаў і ключоў',
+    f5: 'Працуе адразу з бясплатнымі сэрвісамі перакладу — нідзе не трэба рэгістравацца.',
+    f6t: 'Адзін невялікі файл',
+    f6: 'Адзін exe без усталёўкі. Калі гарачыя клавішы замінаюць, прыпыніце праграму з трэя.',
+    privTitle: 'Прыватнасць',
+    privSub: 'Што адбываецца з вашым тэкстам.',
+    p1: 'Тэкст, які вы перакладаеце, адпраўляецца ў сэрвісы перакладу: Google Translate і, як запасны, MyMemory.',
+    p2: 'Набраны тэкст захоўваецца толькі ў памяці, каб выправіць раскладку або перакласці яго, і забываецца, як толькі курсор перамяшчаецца.',
+    p3: 'Пакуль праграма прыпыненая, нічога не запамінаецца. Налады захоўваюцца лакальна на вашым камп’ютары.',
+    p4: 'Зыходны код адкрыты — <a href="https://github.com/paul1k/qlingo">пераканайцеся самі</a>.',
+    source: 'Зыходны код',
+    privacyLink: 'Палітыка прыватнасці',
+    termsLink: 'Умовы выкарыстання',
+    signingLink: 'Палітыка подпісу кода',
+    issues: 'Паведаміць пра праблему'
+  };
+
+  var nodes = document.querySelectorAll('[data-i18n]');
+  var en = { title: document.title };
+  nodes.forEach(function (n) { en[n.dataset.i18n] = n.innerHTML; });
+  var buttons = document.querySelectorAll('.lang button');
+
+  function apply(lang) {
+    var dict = lang === 'be' ? be : en;
+    document.documentElement.lang = lang;
+    document.title = dict.title;
+    nodes.forEach(function (n) { n.innerHTML = dict[n.dataset.i18n]; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+  }
+
+  var saved = null;
+  // The site shares its origin with other GitHub Pages projects, hence the prefix.
+  try { saved = localStorage.getItem('qlingo.lang'); } catch (e) {}
+  if (saved !== 'en' && saved !== 'be') saved = null;
+  var lang = saved || ((navigator.language || '').toLowerCase().indexOf('be') === 0 ? 'be' : 'en');
+  if (lang !== 'en') apply(lang);
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.dataset.lang);
+      try { localStorage.setItem('qlingo.lang', b.dataset.lang); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

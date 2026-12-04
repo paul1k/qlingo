@@ -1,0 +1,82 @@
+name: Release
+
+# Publishes a GitHub release whenever <Version> in qLingo.csproj reaches main
+# with a value that has no v<Version> tag yet. Can also be started by hand.
+on:
+  push:
+    branches: [main]
+    paths: [qLingo.csproj]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # A manual run from another branch would tag and release that branch's commit.
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Full history: the build number in FileVersion is the commit count.
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        run: |
+          $version = (Select-Xml -Path qLingo.csproj -XPath '/Project/PropertyGroup/Version').Node.InnerText.Trim()
+          if (-not $version) { throw 'No <Version> in qLingo.csproj' }
+          $tag = "v$version"
+          $exists = [bool](git ls-remote --tags origin "refs/tags/$tag")
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "exists=$("$exists".ToLower())" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $version, tag $tag exists: $exists"
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.version.outputs.exists == 'false'
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        if: steps.version.outputs.exists == 'false'
+        run: dotnet publish qLingo.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+
+      - name: Create release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          # Ends every description: the exe is framework-dependent.
+          RUNTIME: 'Requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64).'
+        run: |
+          # The description is the "## <Version>" section of CHANGELOG.md, up to the next "## " heading.
+          $section = @()
+          $inside = $false
+          foreach ($line in Get-Content CHANGELOG.md -Encoding utf8) {
+            if ($line -match '^##\s') {
+              if ($inside) { break }
+              $inside = $line -match "^##\s+\[?v?$([regex]::Escape($env:VERSION))\]?(\s|$)"
+              continue
+            }
+            if ($inside) { $section += $line }
+          }
+          $body = ($section -join "`n").Trim()
+
+          $create = @($env:TAG, 'publish/qLingo.exe', '--title', "qLingo $env:TAG", '--target', $env:GITHUB_SHA)
+          if ($body) {
+            "$body`n`n---`n`n$env:RUNTIME" | Set-Content notes.md -Encoding utf8
+            $create += '--notes-file', 'notes.md'
+          } else {
+            # No section for this version: fall back to GitHub's list of pull requests.
+            Write-Host "::warning file=CHANGELOG.md::No '## $env:VERSION' section in CHANGELOG.md, using generated notes"
+            $create += '--notes', $env:RUNTIME, '--generate-notes'
+          }
+          gh release create @create

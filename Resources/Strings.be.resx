@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tray_Tooltip" xml:space="preserve">
+    <value>qLingo — хуткі пераклад</value>
+  </data>
+  <data name="Menu_TranslateClipboard" xml:space="preserve">
+    <value>Перакласці тэкст з буфера абмену</value>
+  </data>
+  <data name="Menu_Autostart" xml:space="preserve">
+    <value>Запускаць разам з Windows</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Налады…</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Выйсці</value>
+  </data>
+  <data name="Balloon_RunningTitle" xml:space="preserve">
+    <value>qLingo працуе</value>
+  </data>
+  <data name="Balloon_RunningText" xml:space="preserve">
+    <value>Выдзеліце тэкст і націсніце {0}.</value>
+  </data>
+  <data name="Balloon_ReplaceHint" xml:space="preserve">
+    <value>{0} — замяніць адразу.</value>
+  </data>
+  <data name="Balloon_SettingsLoadFailed" xml:space="preserve">
+    <value>Не атрымалася прачытаць налады, ужыты стандартныя. Копія файла: {0}</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Не атрымалася зарэгістраваць: {0}.
+Магчыма, спалучэнне занята іншай праграмай. Змяніце яго ў наладах.</value>
+  </data>
+  <data name="Hotkey_RegisterFailedChoose" xml:space="preserve">
+    <value>Не атрымалася зарэгістраваць: {0}.
+Магчыма, спалучэнне занята іншай праграмай. Абярыце іншае.</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>Няма выдзеленага тэксту.</value>
+  </data>
+  <data name="ClipboardEmpty" xml:space="preserve">
+    <value>У буферы абмену няма тэксту.</value>
+  </data>
+  <data name="TranslateFailed_Title" xml:space="preserve">
+    <value>Не атрымалася перакласці</value>
+  </data>
+  <data name="TranslateFailed_Text" xml:space="preserve">
+    <value>Не атрымалася перакласці: {0}</value>
+  </data>
+  <data name="ServiceTimeout" xml:space="preserve">
+    <value>Сэрвіс перакладу не адказвае. Паспрабуйце пазней.</value>
+  </data>
+  <data name="Popup_Translating" xml:space="preserve">
+    <value>Перакладаю…</value>
+  </data>
+  <data name="Popup_Error" xml:space="preserve">
+    <value>Памылка</value>
+  </data>
+  <data name="Popup_Copy" xml:space="preserve">
+    <value>Капіяваць</value>
+  </data>
+  <data name="Popup_CopyTip" xml:space="preserve">
+    <value>Enter — скапіяваць пераклад</value>
+  </data>
+  <data name="Popup_Replace" xml:space="preserve">
+    <value>Замяніць тэкст</value>
+  </data>
+  <data name="Popup_ReplaceTip" xml:space="preserve">
+    <value>Ctrl+Enter — уставіць пераклад замест выдзеленага тэксту</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>qLingo — налады</value>
+  </data>
+  <data name="Settings_ShowHotkey" xml:space="preserve">
+    <value>Паказаць пераклад</value>
+  </data>
+  <data name="Settings_ReplaceHotkey" xml:space="preserve">
+    <value>Замяніць тэкст перакладам</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Пстрыкніце па полі і націсніце новае спалучэнне.</value>
+  </data>
+  <data name="Settings_NoFallback" xml:space="preserve">
+    <value>Нічога не рабіць</value>
+  </data>
+  <data name="Menu_AppLanguage" xml:space="preserve">
+    <value>Мова дадатка</value>
+  </data>
+  <data name="Menu_SystemLanguage" xml:space="preserve">
+    <value>Сістэмная</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Захаваць</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Скасаваць</value>
+  </data>
+  <data name="Settings_Defaults" xml:space="preserve">
+    <value>Па змаўчанні</value>
+  </data>
+  <data name="Settings_MainHotkeyRequired" xml:space="preserve">
+    <value>Задайце спалучэнне для паказу перакладу.</value>
+  </data>
+  <data name="Settings_HotkeysEqual" xml:space="preserve">
+    <value>Спалучэнні клавіш не могуць супадаць.</value>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>(не зададзена)</value>
+  </data>
+  <data name="Hotkey_NeedModifier" xml:space="preserve">
+    <value>Патрэбен Ctrl, Alt, Shift альбо Win (акрамя Pause і F1–F24)</value>
+  </data>
+  <data name="Paste_TargetClosed" xml:space="preserve">
+    <value>Акно, у якое трэба ўставіць пераклад, ужо закрыта.</value>
+  </data>
+  <data name="Paste_ClipboardWriteFailed" xml:space="preserve">
+    <value>Не атрымалася запісаць пераклад у буфер абмену — тэкст не заменены.</value>
+  </data>
+  <data name="Paste_RefocusFailed" xml:space="preserve">
+    <value>Не атрымалася вярнуцца ў акно з тэкстам. Пераклад у буферы абмену — устаўце яго праз Ctrl+V.</value>
+  </data>
+  <data name="Translator_EmptyResponse" xml:space="preserve">
+    <value>пусты адказ</value>
+  </data>
+  <data name="Translator_TextTooLong" xml:space="preserve">
+    <value>тэкст задоўгі</value>
+  </data>
+  <data name="Translator_AllFailed" xml:space="preserve">
+    <value>Усе сэрвісы перакладу недаступныя.</value>
+  </data>
+  <data name="Lang_be" xml:space="preserve">
+    <value>Беларуская</value>
+  </data>
+  <data name="Lang_be_Latn" xml:space="preserve">
+    <value>Biełaruskaja łacinka (Белару́ская лаці́нка)</value>
+  </data>
+  <data name="Lang_en" xml:space="preserve">
+    <value>Англійская</value>
+  </data>
+  <data name="Lang_ru" xml:space="preserve">
+    <value>Руская</value>
+  </data>
+  <data name="Lang_uk" xml:space="preserve">
+    <value>Украінская</value>
+  </data>
+  <data name="Lang_pl" xml:space="preserve">
+    <value>Польская</value>
+  </data>
+  <data name="Lang_lt" xml:space="preserve">
+    <value>Літоўская</value>
+  </data>
+  <data name="Lang_lv" xml:space="preserve">
+    <value>Латышская</value>
+  </data>
+  <data name="Lang_de" xml:space="preserve">
+    <value>Нямецкая</value>
+  </data>
+  <data name="Lang_fr" xml:space="preserve">
+    <value>Французская</value>
+  </data>
+  <data name="Lang_es" xml:space="preserve">
+    <value>Іспанская</value>
+  </data>
+  <data name="Lang_it" xml:space="preserve">
+    <value>Італьянская</value>
+  </data>
+  <data name="Lang_cs" xml:space="preserve">
+    <value>Чэшская</value>
+  </data>
+  <data name="Lang_zh_CN" xml:space="preserve">
+    <value>Кітайская</value>
+  </data>
+  <data name="Lang_ja" xml:space="preserve">
+    <value>Японская</value>
+  </data>
+  <data name="Menu_StatusOn" xml:space="preserve">
+    <value>Уключаны · {0} ⇄ {1}</value>
+  </data>
+  <data name="Menu_StatusPaused" xml:space="preserve">
+    <value>Прыпынены</value>
+  </data>
+  <data name="Menu_Swap" xml:space="preserve">
+    <value>Памяняць мовы месцамі</value>
+  </data>
+  <data name="Menu_Pause" xml:space="preserve">
+    <value>Прыпыніць</value>
+  </data>
+  <data name="Menu_Resume" xml:space="preserve">
+    <value>Узнавіць</value>
+  </data>
+  <data name="Menu_Theme" xml:space="preserve">
+    <value>Тэма</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>Пра праграму</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Сістэмная</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Цёмная</value>
+  </data>
+  <data name="Tray_TooltipPaused" xml:space="preserve">
+    <value>qLingo — прыпынены</value>
+  </data>
+  <data name="Popup_Original" xml:space="preserve">
+    <value>Арыгінал</value>
+  </data>
+  <data name="Popup_Translation" xml:space="preserve">
+    <value>Пераклад</value>
+  </data>
+  <data name="Popup_EscHint" xml:space="preserve">
+    <value>Esc — закрыць</value>
+  </data>
+  <data name="Popup_Pin" xml:space="preserve">
+    <value>Замацаваць акенца</value>
+  </data>
+  <data name="Popup_Unpin" xml:space="preserve">
+    <value>Адмацаваць акенца</value>
+  </data>
+  <data name="Popup_Close" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="Settings_SectionHotkeys" xml:space="preserve">
+    <value>Гарачыя клавішы</value>
+  </data>
+  <data name="Settings_SectionTranslation" xml:space="preserve">
+    <value>Пераклад</value>
+  </data>
+  <data name="Settings_HotkeyConflict" xml:space="preserve">
+    <value>Гэта спалучэнне ўжо выкарыстоўвае іншая праграма. Выберыце іншае.</value>
+  </data>
+  <data name="Settings_ClearHotkey" xml:space="preserve">
+    <value>Ачысціць спалучэнне</value>
+  </data>
+  <data name="Settings_MainLanguage" xml:space="preserve">
+    <value>Асноўная мова</value>
+  </data>
+  <data name="Settings_WhenAlreadyMain" xml:space="preserve">
+    <value>Калі тэкст ужо на ёй</value>
+  </data>
+  <data name="Settings_TranslateToSecond" xml:space="preserve">
+    <value>Перакладаць на другую мову</value>
+  </data>
+  <data name="Settings_SecondLanguage" xml:space="preserve">
+    <value>Другая мова</value>
+  </data>
+  <data name="Settings_TranslationHint" xml:space="preserve">
+    <value>З асноўнай мовы — на другую, з астатніх моў — на асноўную.</value>
+  </data>
+  <data name="Settings_TranslationHintNoSecond" xml:space="preserve">
+    <value>Тэкст на асноўнай мове не перакладаецца, з астатніх моў — на асноўную.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Пра праграму</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Версія {0}</value>
+  </data>
+  <data name="About_VersionBuild" xml:space="preserve">
+    <value>Версія {0} (зборка {1})</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Пераклад вылучанага або толькі што набранага тэксту і выпраўленне раскладкі па гарачай клавішы — без браўзера і капіявання ўручную.</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="Autostart_Failed" xml:space="preserve">
+    <value>Не атрымалася змяніць «Запускаць разам з Windows»: {0}</value>
+  </data>
+  <data name="About_LinkFailed" xml:space="preserve">
+    <value>Не атрымалася адкрыць браўзер. Адрас: {0}</value>
+  </data>
+  <data name="Replace_FocusChanged" xml:space="preserve">
+    <value>Вы перайшлі ў іншае акно, таму тэкст не заменены. Пераклад у буферы абмену.</value>
+  </data>
+  <data name="Settings_LayoutTextHotkeySub" xml:space="preserve">
+    <value>Вылучаны тэкст у іншай раскладцы</value>
+  </data>
+  <data name="NoTypedText" xml:space="preserve">
+    <value>Няма толькі што набранага тэксту для перакладу.</value>
+  </data>
+  <data name="Typed_SameLanguage" xml:space="preserve">
+    <value>Набраны тэкст ужо на асноўнай мове, таму ён не зменены. Другую мову можна задаць у наладах.</value>
+  </data>
+  <data name="Typed_Changed" xml:space="preserve">
+    <value>Тэкст змяніўся, пакуль ішоў пераклад, таму ён не заменены. Пераклад у буферы абмену.</value>
+  </data>
+  <data name="Settings_LayoutWordHotkeySub" xml:space="preserve">
+    <value>Апошняе набранае слова</value>
+  </data>
+  <data name="Settings_LayoutWordHotkey" xml:space="preserve">
+    <value>Змяніць раскладку слова</value>
+  </data>
+  <data name="Settings_LayoutTextHotkey" xml:space="preserve">
+    <value>Змяніць раскладку тэксту</value>
+  </data>
+  <data name="Settings_ShowHotkeySub" xml:space="preserve">
+    <value>Вылучаны тэкст у акенцы перакладу</value>
+  </data>
+  <data name="Settings_TypedHotkeySub" xml:space="preserve">
+    <value>Увесь толькі што набраны тэкст</value>
+  </data>
+  <data name="Settings_ReplaceHotkeySub" xml:space="preserve">
+    <value>Вылучаны тэкст адразу замяняецца</value>
+  </data>
+  <data name="Settings_TypedHotkey" xml:space="preserve">
+    <value>Перакласці набраны тэкст</value>
+  </data>
+  <data name="Settings_LayoutLineHotkey" xml:space="preserve">
+    <value>Змяніць раскладку набранага</value>
+  </data>
+  <data name="Settings_LayoutLineHotkeySub" xml:space="preserve">
+    <value>Увесь толькі што набраны тэкст</value>
+  </data>
+</root>

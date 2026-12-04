@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Generated from AppIcon.cs by tools/GenerateAppIcon. -->
+    <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
+    <AssemblyName>qLingo</AssemblyName>
+    <RootNamespace>QLingo</RootNamespace>
+    <Version>1.0.0</Version>
+    <NoWarn>$(NoWarn);WFDEV005;WFO5001;WFO5002</NoWarn>
+    <!-- Neutral resources are English; Belarusian lives in a satellite (Strings.be.resx). -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>be;be-Latn</SatelliteResourceLanguages>
+    <!-- Let explicit Culture metadata win: MSBuild doesn't recognize "be-Latn" from the file name. -->
+    <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- tools/ holds separate helper projects; keep their sources out of the app. -->
+    <Compile Remove="tools\**" />
+    <EmbeddedResource Remove="tools\**" />
+    <None Remove="tools\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Generates the strongly typed QLingo.Resources.Strings class at build time. -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>QLingo.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <!-- Belarusian Łacinka UI: generated from Strings.be.resx with BelarusianLatin.Transliterate. -->
+    <!-- LogicalName avoids a doubled culture suffix (Strings.be-Latn.be-Latn.resources) that ResourceManager can't find. -->
+    <EmbeddedResource Update="Resources\Strings.be-Latn.resx" Culture="be-Latn" WithCulture="true"
+                      LogicalName="QLingo.Resources.Strings.be-Latn.resources" />
+  </ItemGroup>
+
+  <!-- Build number = commit count; goes into FileVersion only, <Version> stays the release version. -->
+  <!-- Override with -p:BuildNumber=N. Falls back to 0 when git or its history is unavailable. -->
+  <Target Name="SetBuildNumber" BeforeTargets="GetAssemblyVersion">
+    <Exec Command="git rev-list --count HEAD" ConsoleToMSBuild="true" StandardOutputImportance="low"
+          WorkingDirectory="$(MSBuildProjectDirectory)" ContinueOnError="true" Condition="'$(BuildNumber)' == ''">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GitCommitCount" />
+      <Output TaskParameter="ExitCode" PropertyName="GitExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <BuildNumber Condition="'$(BuildNumber)' == '' and '$(GitExitCode)' == '0'">$(GitCommitCount)</BuildNumber>
+      <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
+      <FileVersion>$(Version).$(BuildNumber)</FileVersion>
+    </PropertyGroup>
+  </Target>
+
+</Project>

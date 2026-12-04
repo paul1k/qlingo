@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tray_Tooltip" xml:space="preserve">
+    <value>qLingo — quick translation</value>
+  </data>
+  <data name="Menu_TranslateClipboard" xml:space="preserve">
+    <value>Translate clipboard text</value>
+  </data>
+  <data name="Menu_Autostart" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Settings…</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Balloon_RunningTitle" xml:space="preserve">
+    <value>qLingo is running</value>
+  </data>
+  <data name="Balloon_RunningText" xml:space="preserve">
+    <value>Select text and press {0}.</value>
+  </data>
+  <data name="Balloon_ReplaceHint" xml:space="preserve">
+    <value>{0} — replace right away.</value>
+  </data>
+  <data name="Balloon_SettingsLoadFailed" xml:space="preserve">
+    <value>Couldn't read the settings, defaults are used. A copy of the file: {0}</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Couldn't register: {0}.
+The combination may be taken by another program. Change it in the settings.</value>
+  </data>
+  <data name="Hotkey_RegisterFailedChoose" xml:space="preserve">
+    <value>Couldn't register: {0}.
+The combination may be taken by another program. Choose another one.</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>No text selected.</value>
+  </data>
+  <data name="ClipboardEmpty" xml:space="preserve">
+    <value>There is no text on the clipboard.</value>
+  </data>
+  <data name="TranslateFailed_Title" xml:space="preserve">
+    <value>Translation failed</value>
+  </data>
+  <data name="TranslateFailed_Text" xml:space="preserve">
+    <value>Translation failed: {0}</value>
+  </data>
+  <data name="ServiceTimeout" xml:space="preserve">
+    <value>The translation service isn't responding. Try again later.</value>
+  </data>
+  <data name="Popup_Translating" xml:space="preserve">
+    <value>Translating…</value>
+  </data>
+  <data name="Popup_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Popup_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Popup_CopyTip" xml:space="preserve">
+    <value>Enter — copy the translation</value>
+  </data>
+  <data name="Popup_Replace" xml:space="preserve">
+    <value>Replace text</value>
+  </data>
+  <data name="Popup_ReplaceTip" xml:space="preserve">
+    <value>Ctrl+Enter — paste the translation over the selected text</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>qLingo — settings</value>
+  </data>
+  <data name="Settings_ShowHotkey" xml:space="preserve">
+    <value>Show translation</value>
+  </data>
+  <data name="Settings_ReplaceHotkey" xml:space="preserve">
+    <value>Replace text with translation</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Click the box and press a new combination.</value>
+  </data>
+  <data name="Settings_NoFallback" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="Menu_AppLanguage" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="Menu_SystemLanguage" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Settings_Defaults" xml:space="preserve">
+    <value>Defaults</value>
+  </data>
+  <data name="Settings_MainHotkeyRequired" xml:space="preserve">
+    <value>Set a key combination for showing the translation.</value>
+  </data>
+  <data name="Settings_HotkeysEqual" xml:space="preserve">
+    <value>The key combinations must be different.</value>
+  </data>
+  <data name="Hotkey_NotSet" xml:space="preserve">
+    <value>(not set)</value>
+  </data>
+  <data name="Hotkey_NeedModifier" xml:space="preserve">
+    <value>Ctrl, Alt, Shift or Win is required (except for Pause and F1–F24)</value>
+  </data>
+  <data name="Paste_TargetClosed" xml:space="preserve">
+    <value>The window to paste the translation into has been closed.</value>
+  </data>
+  <data name="Paste_ClipboardWriteFailed" xml:space="preserve">
+    <value>Couldn't put the translation on the clipboard — the text was not replaced.</value>
+  </data>
+  <data name="Paste_RefocusFailed" xml:space="preserve">
+    <value>Couldn't return to the window with the text. The translation is on the clipboard — paste it with Ctrl+V.</value>
+  </data>
+  <data name="Translator_EmptyResponse" xml:space="preserve">
+    <value>empty response</value>
+  </data>
+  <data name="Translator_TextTooLong" xml:space="preserve">
+    <value>text is too long</value>
+  </data>
+  <data name="Translator_AllFailed" xml:space="preserve">
+    <value>All translation services are unavailable.</value>
+  </data>
+  <data name="Lang_be" xml:space="preserve">
+    <value>Belarusian</value>
+  </data>
+  <data name="Lang_be_Latn" xml:space="preserve">
+    <value>Biełaruskaja łacinka (Белару́ская лаці́нка)</value>
+  </data>
+  <data name="Lang_en" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Lang_ru" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="Lang_uk" xml:space="preserve">
+    <value>Ukrainian</value>
+  </data>
+  <data name="Lang_pl" xml:space="preserve">
+    <value>Polish</value>
+  </data>
+  <data name="Lang_lt" xml:space="preserve">
+    <value>Lithuanian</value>
+  </data>
+  <data name="Lang_lv" xml:space="preserve">
+    <value>Latvian</value>
+  </data>
+  <data name="Lang_de" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="Lang_fr" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="Lang_es" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Lang_it" xml:space="preserve">
+    <value>Italian</value>
+  </data>
+  <data name="Lang_cs" xml:space="preserve">
+    <value>Czech</value>
+  </data>
+  <data name="Lang_zh_CN" xml:space="preserve">
+    <value>Chinese</value>
+  </data>
+  <data name="Lang_ja" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="Menu_StatusOn" xml:space="preserve">
+    <value>On · {0} ⇄ {1}</value>
+  </data>
+  <data name="Menu_StatusPaused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="Menu_Swap" xml:space="preserve">
+    <value>Swap languages</value>
+  </data>
+  <data name="Menu_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Menu_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Menu_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Tray_TooltipPaused" xml:space="preserve">
+    <value>qLingo — paused</value>
+  </data>
+  <data name="Popup_Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Popup_Translation" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="Popup_EscHint" xml:space="preserve">
+    <value>Esc — close</value>
+  </data>
+  <data name="Popup_Pin" xml:space="preserve">
+    <value>Pin the window</value>
+  </data>
+  <data name="Popup_Unpin" xml:space="preserve">
+    <value>Unpin the window</value>
+  </data>
+  <data name="Popup_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Settings_SectionHotkeys" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="Settings_SectionTranslation" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="Settings_HotkeyConflict" xml:space="preserve">
+    <value>This combination is already used by another program. Choose another one.</value>
+  </data>
+  <data name="Settings_ClearHotkey" xml:space="preserve">
+    <value>Clear the combination</value>
+  </data>
+  <data name="Settings_MainLanguage" xml:space="preserve">
+    <value>Main language</value>
+  </data>
+  <data name="Settings_WhenAlreadyMain" xml:space="preserve">
+    <value>If the text is already in it</value>
+  </data>
+  <data name="Settings_TranslateToSecond" xml:space="preserve">
+    <value>Translate to the second language</value>
+  </data>
+  <data name="Settings_SecondLanguage" xml:space="preserve">
+    <value>Second language</value>
+  </data>
+  <data name="Settings_TranslationHint" xml:space="preserve">
+    <value>From the main language — to the second one, from other languages — to the main one.</value>
+  </data>
+  <data name="Settings_TranslationHintNoSecond" xml:space="preserve">
+    <value>Text in the main language is left as is, other languages go to the main one.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="About_VersionBuild" xml:space="preserve">
+    <value>Version {0} (build {1})</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Translate selected or freshly typed text and fix the keyboard layout with a hotkey — no browser and no copying by hand.</value>
+  </data>
+  <data name="About_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Autostart_Failed" xml:space="preserve">
+    <value>Couldn't change "Start with Windows": {0}</value>
+  </data>
+  <data name="About_LinkFailed" xml:space="preserve">
+    <value>Couldn't open the browser. The address: {0}</value>
+  </data>
+  <data name="Replace_FocusChanged" xml:space="preserve">
+    <value>You switched to another window, so the text wasn't replaced. The translation is on the clipboard.</value>
+  </data>
+  <data name="Settings_LayoutTextHotkeySub" xml:space="preserve">
+    <value>Selected text, in the other layout</value>
+  </data>
+  <data name="NoTypedText" xml:space="preserve">
+    <value>No freshly typed text to translate.</value>
+  </data>
+  <data name="Typed_SameLanguage" xml:space="preserve">
+    <value>The typed text is already in the main language, so it was left as is. A second language can be set in the settings.</value>
+  </data>
+  <data name="Typed_Changed" xml:space="preserve">
+    <value>The text changed while it was being translated, so it was not replaced. The translation is on the clipboard.</value>
+  </data>
+  <data name="Settings_LayoutWordHotkeySub" xml:space="preserve">
+    <value>The word you have just typed</value>
+  </data>
+  <data name="Settings_LayoutWordHotkey" xml:space="preserve">
+    <value>Change the last word's layout</value>
+  </data>
+  <data name="Settings_LayoutTextHotkey" xml:space="preserve">
+    <value>Change the text's layout</value>
+  </data>
+  <data name="Settings_ShowHotkeySub" xml:space="preserve">
+    <value>Selected text, in the popup</value>
+  </data>
+  <data name="Settings_TypedHotkeySub" xml:space="preserve">
+    <value>Everything you have just typed</value>
+  </data>
+  <data name="Settings_ReplaceHotkeySub" xml:space="preserve">
+    <value>Selected text is replaced at once</value>
+  </data>
+  <data name="Settings_TypedHotkey" xml:space="preserve">
+    <value>Translate the typed text</value>
+  </data>
+  <data name="Settings_LayoutLineHotkey" xml:space="preserve">
+    <value>Change the typed text's layout</value>
+  </data>
+  <data name="Settings_LayoutLineHotkeySub" xml:space="preserve">
+    <value>Everything you have just typed</value>
+  </data>
+</root>
